@@ -1,0 +1,4 @@
+Flask>=3.1,<4
+gunicorn>=23,<27
+langchain-core>=1,<2
+langchain-ollama>=1,<2

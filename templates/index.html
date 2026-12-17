@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerbaDeliver · SQL workspace</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">&gt;_</span> VerbaDeliver</div>
+  <span class="model">{{ model }} <span aria-hidden="true">·</span> Ollama</span>
+</header>
+<main>
+  <aside>
+    <h2>Database</h2>
+    <p>{{ 'Sample orders · SQLite' if demo else 'Connected database · SQLite' }}</p>
+    <details open>
+      <summary>Schema and indexes</summary>
+      <pre>{{ schema }}</pre>
+    </details>
+  </aside>
+  <section class="workspace">
+    <div class="heading">
+      <h1>SQL workspace</h1>
+      <button id="reset" type="button" class="secondary">New conversation</button>
+    </div>
+    <div id="conversation" role="log" aria-label="Conversation"></div>
+    <form id="assistant">
+      <div class="modes">
+        <label><input type="radio" name="mode" value="generate" checked> Generate SQL</label>
+        <label><input type="radio" name="mode" value="optimize"> Optimize SQL</label>
+      </div>
+      <div id="original-field" hidden>
+        <label for="original">Original SQL</label>
+        <textarea id="original" rows="5" maxlength="12000" spellcheck="false" placeholder="SELECT …"></textarea>
+      </div>
+      <label for="message" id="message-label">Ask a question or refine the last query</label>
+      <textarea id="message" rows="3" maxlength="4000" placeholder="What would you like to find?"></textarea>
+      {% if demo %}
+      <div class="examples">
+        <button type="button" class="secondary example" data-prompt="Show paid revenue in dollars by region, highest first.">Revenue by region</button>
+        <button type="button" class="secondary example" data-prompt="List the five customers with the most orders in 2025.">Top five customers</button>
+      </div>
+      {% endif %}
+      <button type="submit">Send to Ollama</button>
+    </form>
+    <p id="assistant-status" class="status" role="status"></p>
+    <section class="editor">
+      <h2>Query editor</h2>
+      <form id="runner">
+        <label for="sql">SQL to run</label>
+        <textarea id="sql" rows="6" maxlength="12000" spellcheck="false" placeholder="SELECT …" required></textarea>
+        <button type="submit">Run query</button>
+      </form>
+      <p id="query-status" class="status" role="status"></p>
+      <div id="results"></div>
+    </section>
+  </section>
+</main>
+</body>
+</html>
